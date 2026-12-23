@@ -67,7 +67,7 @@
   var enviar = document.getElementById('acao-final');
   var previa = document.getElementById('montador-previa');
   if (perguntas && enviar && previa) {
-    var BASE = 'https://wa.me/5521970241861?text=';
+    var BASE = 'https://wa.me/5521966827441?text=';
     var ORIGEM = ' #site-montador';
     var escolha = function (nome) {
       var el = perguntas.querySelector('input[name="' + nome + '"]:checked');
