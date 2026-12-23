@@ -1,0 +1,150 @@
+/* GP Toys · amostra do site (rodada 3). Só o desenho da página; cores, letra e peças vêm de /identidade.
+   Celular primeiro. A grade de computador começa em 60rem (960 px). Ajustes de ponteiro e de movimento no fim. */
+
+html{scroll-padding-top:1.5rem}
+body{overflow-wrap:break-word}
+
+/* atalho de teclado: aparece só com foco */
+.pular{position:absolute;left:1rem;top:1rem;z-index:20;padding:.75rem 1.25rem;border-radius:var(--raio-tubo);background:var(--gp-azul-escuro);
+  color:var(--gp-branco);font-weight:var(--peso-forte);transform:translateY(-300%)}
+.pular:focus{transform:none}
+
+/* toda seção fecha com o seu gatilho de contato */
+.secao__acao{margin-top:var(--espaco-7)}
+
+/* ---------- topo ---------- */
+.topo{padding-block:var(--espaco-4)}
+.topo__linha{display:flex;align-items:center;justify-content:space-between;gap:var(--espaco-5)}
+.topo__logo{display:block;flex:none;border-radius:var(--raio-pequeno)}
+.topo__logo img{width:5.75rem}
+.topo__nav{display:none}
+.topo .botao{flex:none}
+
+/* ---------- 1 · abertura ---------- */
+.abre{padding-block:var(--espaco-5) var(--secao)}
+.abre__grade{display:grid;gap:var(--espaco-7)}
+.abre__texto{display:grid;gap:var(--espaco-5);justify-items:start}
+.abre__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:var(--espaco-3) var(--espaco-6);margin-top:var(--espaco-2)}
+.abre__foto{margin-right:var(--sombra-grande-x)}
+
+/* ---------- 2 · o que muda ---------- */
+.muda__cabeca{display:grid;gap:var(--espaco-4);margin-bottom:var(--espaco-7)}
+.muda__lista{display:grid}
+.muda__lista li{display:grid;gap:var(--espaco-2);padding-block:var(--espaco-5);border-top:2px solid var(--gp-azul)}
+.muda__lista li:last-child{border-bottom:2px solid var(--gp-azul)}
+.muda .botao{--botao-sombra:var(--gp-sombra-no-azul-escuro)}
+
+/* ---------- 3 · projeto 3D e realidade aumentada ---------- */
+.tresd__cabeca{display:grid;gap:var(--espaco-4);margin-bottom:var(--espaco-7)}
+.tresd .sequencia{margin-right:calc(-1 * var(--margem-lateral));padding-right:var(--margem-lateral)}
+
+/* ---------- 4 · como trabalhamos ---------- */
+.como{padding-top:0}
+.como__cabeca{display:grid;gap:var(--espaco-4);margin-bottom:var(--espaco-7)}
+.como__acao{padding-left:3.75rem}
+.etapa .lista-tubo{margin-top:var(--espaco-2)}
+
+/* ---------- 5 · prova e região ---------- */
+.prova__topo{display:grid;gap:var(--espaco-6)}
+.prova__texto{display:grid;gap:var(--espaco-3);justify-items:start}
+.faixa-numero__numero{margin-left:-.04em}
+.galeria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--espaco-5) var(--espaco-4);margin-top:var(--espaco-8);padding-right:var(--sombra-media-x)}
+.galeria__item{min-width:0}
+.galeria__item img{height:100%;object-fit:cover}
+.galeria__item--larga{grid-column:span 2;aspect-ratio:3 / 2}
+.galeria__item--alta{aspect-ratio:3 / 4}
+/* no celular, uma foto em pé ocupa a linha inteira */
+.galeria__item--destaque{grid-column:span 2;aspect-ratio:4 / 5}
+.galeria__legenda{margin-top:calc(var(--sombra-media-y) + var(--espaco-4))}
+.prova__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:var(--espaco-3) var(--espaco-6)}
+
+/* ---------- 6 · montador (chamada final) ---------- */
+.chamada{position:relative;padding-block:0 var(--secao);overflow:hidden}
+.chamada__escorregador{display:flex;align-items:flex-start;padding-top:var(--espaco-8)}
+.chamada__viga{flex:none;width:max(34vw, calc(50vw - var(--largura-maxima) / 2 + 14rem));border-radius:0}
+/* a curva tem a mesma espessura do tubo: 14 unidades do desenho = 1 tubo */
+.chamada__curva{flex:none;width:calc(var(--tubo) * 200 / 14);height:calc(var(--tubo) * 96 / 14);margin-left:-1px}
+.chamada__corpo{justify-items:start;margin-top:var(--espaco-6)}
+.chamada__corpo > .rotulo{margin-bottom:calc(-1 * var(--espaco-3))}
+.chamada__acoes{display:flex;flex-wrap:wrap;gap:var(--espaco-4) var(--espaco-5)}
+
+/* ---------- rodapé ---------- */
+.rodape{padding-block:var(--espaco-8) calc(var(--espaco-9) + var(--espaco-6))}
+.rodape__grade{display:grid;gap:var(--espaco-7)}
+.rodape__logo{width:11rem}
+.rodape__dados{display:grid;gap:var(--espaco-6)}
+.rodape__dados dt{margin-bottom:var(--espaco-2);font-size:var(--tipo-rotulo);letter-spacing:var(--tipo-rotulo-espaco);font-weight:var(--peso-forte);
+  text-transform:uppercase;color:var(--cor-texto-apoio)}
+.rodape__dados .link{font-weight:var(--peso-texto)}
+
+/* ---------- botão fixo do WhatsApp ---------- */
+.whats-fixo{position:fixed;right:var(--espaco-4);bottom:var(--espaco-4);z-index:10;margin:0;transition:transform var(--mov-medio) var(--mov-curva)}
+.whats-fixo--guardado{transform:translateY(calc(100% + 2.5rem))}
+
+/* ---------- entrada (o estado inicial é posto pelo JavaScript) ---------- */
+.entra{transition:transform var(--mov-medio) var(--mov-curva)}
+.entra--antes{transform:translateY(14px)}
+.cresce{transition:transform 1100ms var(--mov-curva)}
+.cresce--antes{transform:scaleY(0)}
+
+/* ---------- página 404 ---------- */
+.erro{display:grid;gap:var(--espaco-5);justify-items:start;padding-block:var(--espaco-8) var(--secao)}
+
+/* ---------- computador ---------- */
+@media (min-width:60rem){
+  .topo{padding-block:var(--espaco-5)}
+  .topo__logo img{width:6.75rem}
+  .topo__nav{display:flex;gap:var(--espaco-6);margin-left:auto}
+  .topo__nav a{display:inline-flex;align-items:center;min-height:var(--toque-minimo);text-decoration:none;font-weight:var(--peso-forte)}
+
+  .abre{padding-top:var(--espaco-6)}
+  .abre__grade{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--espaco-6);align-items:center}
+  .abre__texto{grid-column:1 / span 7}
+  .abre__foto{grid-column:8 / -1}
+
+  .muda__cabeca{max-width:54rem}
+  .muda__lista{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--espaco-7)}
+  .muda__lista li:nth-last-child(2){border-bottom:2px solid var(--gp-azul)}
+
+  .tresd__cabeca{max-width:54rem}
+  .tresd .sequencia{margin-right:0;padding-right:var(--sombra-media-x);gap:var(--espaco-5);overflow:visible;grid-auto-columns:minmax(0,1fr)}
+
+  .trilho__corpo{padding-left:5rem}
+  .etapa__marca{left:-5rem}
+  .etapa:last-child::before{left:-5rem}
+  .como__cabeca{max-width:46rem}
+  /* no computador a etapa vira uma linha: nome à esquerda, explicação à direita */
+  .etapas{gap:var(--espaco-6)}
+  .etapa{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--espaco-6);align-items:start;padding-bottom:var(--espaco-6);border-bottom:2px solid var(--cor-linha)}
+  .etapa:last-child{border-bottom:0}
+  .como__acao{padding-left:5rem}
+
+  .prova__topo{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--espaco-6);align-items:end}
+  .prova__topo .faixa-numero{grid-column:1 / span 6}
+  .prova__texto{grid-column:8 / -1;padding-bottom:var(--espaco-4)}
+  .galeria{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--espaco-6)}
+  .galeria__item--larga{grid-column:span 8}
+  .galeria__item--alta{grid-column:span 4;aspect-ratio:auto}
+  .etapa .lista-tubo{margin-top:.2rem}
+
+  .chamada{--tubo:1.125rem}
+  .montador__perguntas{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--espaco-6);width:100%}
+  .montador__perguntas > *{grid-column:1 / span 9}
+
+  .rodape__grade{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--espaco-6);align-items:start}
+  .rodape__logo{grid-column:1 / span 4}
+  .rodape__dados{grid-column:5 / -1;grid-template-columns:1fr 1fr 1.1fr}
+}
+
+/* ---------- ponteiro ---------- */
+@media (hover:hover) and (pointer:fine){
+  .topo__nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+}
+
+/* ---------- movimento reduzido: nada entra, nada cresce ---------- */
+@media (prefers-reduced-motion:reduce){
+  .entra--antes,.cresce--antes{transform:none}
+}
+
+/* o atributo hidden vence qualquer display de classe */
+[hidden]{display:none !important}

@@ -1,0 +1,122 @@
+/* GP Toys · tokens da identidade. GERADO por gerar.py a partir de tokens.json. Não edite à mão. */
+/* 0.3 (proposta, 12/11/2026, rodada 3) · PROPOSTA. Só vira regra com o aceite do Pedro. A logo voltou a ser o selo em 03/12/2026, a pedido do Pedro. */
+
+@font-face{font-family:"Outfit";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fontes/outfit-400-latin.woff2") format("woff2")}
+@font-face{font-family:"Outfit";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fontes/outfit-700-latin.woff2") format("woff2")}
+/* reserva com a mesma altura de linha da Outfit, para a página não pular enquanto a fonte chega */
+@font-face{font-family:"Outfit Reserva";src:local("Arial");ascent-override:100%;descent-override:26%;line-gap-override:0%;size-adjust:99%}
+
+:root{
+  /* cores do logo K2 */
+  --gp-azul-escuro:#12306A;
+  --gp-azul:#1B4F9C;
+  --gp-amarelo:#F5BF14;
+  --gp-vermelho:#E33B25;
+  --gp-azul-claro:#1E8FD8;
+  --gp-verde:#1F9A58;
+  --gp-rede:#8998B5;
+  /* cores derivadas */
+  --gp-branco:#FFFFFF;
+  --gp-nevoa:#F1F4F9;
+  --gp-ceu:#CCDEF6;
+  --gp-linha:#D3DAE7;
+  --gp-texto-apoio:#44557A;
+  --gp-azul-escuro-fundo:#0B1F47;
+  --gp-azul-apoio-claro:#CFE0FF;
+  --gp-verde-texto:#167A44;
+  --gp-vermelho-texto:#BF2C19;
+  --gp-sombra-no-branco:#ACB7CB;
+  --gp-sombra-no-azul:#14386F;
+  --gp-sombra-no-amarelo:#C99A0E;
+  --gp-sombra-no-azul-escuro:#0B1F47;
+  /* papéis: o site e o post usam estes nomes, nunca o HEX */
+  --cor-fundo:var(--gp-branco);
+  --cor-superficie:var(--gp-nevoa);
+  --cor-superficie-3d:var(--gp-ceu);
+  --cor-fundo-forte:var(--gp-azul-escuro);
+  --cor-fundo-chamada:var(--gp-amarelo);
+  --cor-texto:var(--gp-azul-escuro);
+  --cor-texto-apoio:var(--gp-texto-apoio);
+  --cor-texto-sobre-forte:var(--gp-branco);
+  --cor-texto-apoio-sobre-forte:var(--gp-azul-apoio-claro);
+  --cor-destaque:var(--gp-amarelo);
+  --cor-acao:var(--gp-amarelo);
+  --cor-acao-texto:var(--gp-azul-escuro);
+  --cor-acao-sombra:var(--gp-sombra-no-amarelo);
+  --cor-acao-forte:var(--gp-azul-escuro);
+  --cor-acao-forte-texto:var(--gp-branco);
+  --cor-link:var(--gp-azul);
+  --cor-sucesso:var(--gp-verde);
+  --cor-sucesso-texto:var(--gp-verde-texto);
+  --cor-alerta-texto:var(--gp-vermelho-texto);
+  --cor-linha:var(--gp-linha);
+  --cor-sombra:var(--gp-sombra-no-branco);
+  --cor-tubo:var(--gp-azul-claro);
+  --cor-foco:var(--gp-azul);
+  /* letra */
+  --letra:"Outfit", "Outfit Reserva", "Avenir Next", "Century Gothic", "Trebuchet MS", Arial, sans-serif;
+  --peso-texto:400;
+  --peso-forte:700;
+  --tipo-display:clamp(2.5rem, 1.45rem + 4.7vw, 5.25rem);
+  --tipo-display-linha:0.98;
+  --tipo-display-espaco:-0.035em;
+  --tipo-titulo:clamp(2rem, 1.45rem + 2.4vw, 3.5rem);
+  --tipo-titulo-linha:1.04;
+  --tipo-titulo-espaco:-0.03em;
+  --tipo-subtitulo:clamp(1.375rem, 1.22rem + 0.7vw, 1.75rem);
+  --tipo-subtitulo-linha:1.15;
+  --tipo-subtitulo-espaco:-0.015em;
+  --tipo-abre:clamp(1.125rem, 1.04rem + 0.4vw, 1.375rem);
+  --tipo-abre-linha:1.45;
+  --tipo-abre-espaco:0;
+  --tipo-texto:1.0625rem;
+  --tipo-texto-linha:1.55;
+  --tipo-texto-espaco:0;
+  --tipo-legenda:1rem;
+  --tipo-legenda-linha:1.4;
+  --tipo-legenda-espaco:0;
+  --tipo-rotulo:1rem;
+  --tipo-rotulo-linha:1.2;
+  --tipo-rotulo-espaco:0.12em;
+  --tipo-numero:clamp(5.5rem, 1.6rem + 17vw, 13rem);
+  --tipo-numero-linha:0.82;
+  --tipo-numero-espaco:-0.05em;
+  --tipo-botao:1.0625rem;
+  --tipo-botao-linha:1.15;
+  --tipo-botao-espaco:0;
+  /* espaço, medida, raio */
+  --espaco-1:0.25rem;
+  --espaco-2:0.5rem;
+  --espaco-3:0.75rem;
+  --espaco-4:1rem;
+  --espaco-5:1.5rem;
+  --espaco-6:2rem;
+  --espaco-7:3rem;
+  --espaco-8:4rem;
+  --espaco-9:6rem;
+  --espaco-10:8rem;
+  --largura-maxima:75rem;
+  --largura-texto:34rem;
+  --margem-lateral:clamp(1.25rem, 5vw, 4rem);
+  --secao:clamp(4.5rem, 3rem + 7vw, 9rem);
+  --toque-minimo:2.75rem;
+  --raio-tubo:999px;
+  --raio-placa:1.25rem;
+  --raio-foto:1rem;
+  --raio-pequeno:0.625rem;
+  /* tubo e sombra A (5:6, chapada) */
+  --tubo:0.75rem;
+  --tubo-fino:0.5rem;
+  --sombra-grande-x:0.625rem;
+  --sombra-grande-y:0.75rem;
+  --sombra-media-x:0.4375rem;
+  --sombra-media-y:0.525rem;
+  --sombra-pequena-x:0.3125rem;
+  --sombra-pequena-y:0.375rem;
+  --sombra-letra-x:0.079em;
+  --sombra-letra-y:0.095em;
+  /* movimento */
+  --mov-rapido:160ms;
+  --mov-medio:420ms;
+  --mov-curva:cubic-bezier(0.2, 0.7, 0.2, 1);
+}

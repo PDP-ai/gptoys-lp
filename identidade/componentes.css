@@ -1,0 +1,163 @@
+/* GP Toys · peças reutilizáveis da identidade (site e guia). Usa só as variáveis de tokens/tokens.css.
+   Ordem: base, letra, elementos do logo, componentes, estados. Regras de ponteiro ficam no fim. */
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light}
+body{margin:0;font-family:var(--letra);font-weight:var(--peso-texto);font-size:var(--tipo-texto);line-height:var(--tipo-texto-linha);
+  color:var(--cor-texto);background:var(--cor-fundo);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3,p,figure,ul,ol,dl,dd,dt{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cor-foco);outline-offset:3px;border-radius:6px}
+.so-leitor{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ---------- letra: um papel por classe ---------- */
+.t-display{font-size:var(--tipo-display);line-height:var(--tipo-display-linha);letter-spacing:var(--tipo-display-espaco);font-weight:var(--peso-forte);text-wrap:balance}
+.t-titulo{font-size:var(--tipo-titulo);line-height:var(--tipo-titulo-linha);letter-spacing:var(--tipo-titulo-espaco);font-weight:var(--peso-forte);text-wrap:balance}
+.t-subtitulo{font-size:var(--tipo-subtitulo);line-height:var(--tipo-subtitulo-linha);letter-spacing:var(--tipo-subtitulo-espaco);font-weight:var(--peso-forte)}
+.t-abre{font-size:var(--tipo-abre);line-height:var(--tipo-abre-linha);max-width:var(--largura-texto);text-wrap:pretty}
+.t-texto{font-size:var(--tipo-texto);line-height:var(--tipo-texto-linha);max-width:var(--largura-texto);text-wrap:pretty}
+.t-legenda{font-size:var(--tipo-legenda);line-height:var(--tipo-legenda-linha);color:var(--cor-texto-apoio)}
+.t-numero{font-size:var(--tipo-numero);line-height:var(--tipo-numero-linha);letter-spacing:var(--tipo-numero-espaco);font-weight:var(--peso-forte)}
+.t-apoio{color:var(--cor-texto-apoio)}
+
+/* ---------- elementos do logo ---------- */
+
+/* rótulo com tubo: o tubo curto vem antes do texto, na cor do tubo */
+.rotulo{display:flex;align-items:flex-start;gap:var(--espaco-3);font-size:var(--tipo-rotulo);line-height:var(--tipo-rotulo-linha);
+  letter-spacing:var(--tipo-rotulo-espaco);font-weight:var(--peso-forte);text-transform:uppercase;color:var(--cor-link)}
+.rotulo::before{content:"";flex:none;width:2rem;height:.625rem;margin-top:calc((1lh - .625rem) / 2);border-radius:var(--raio-tubo);background:var(--cor-tubo)}
+
+/* sublinhado de tubo amarelo: um por tela, nunca quebra de linha */
+.destaque{position:relative;z-index:0;isolation:isolate;white-space:nowrap}
+.destaque::after{content:"";position:absolute;z-index:-1;left:-.03em;right:-.03em;bottom:.02em;height:.17em;border-radius:.1em;background:var(--cor-destaque)}
+
+/* tubo como linha de estrutura */
+.tubo{display:block;height:var(--tubo);border-radius:var(--raio-tubo);background:var(--cor-tubo)}
+.tubo--em-pe{width:var(--tubo);height:auto}
+.tubo--amarelo{background:var(--gp-amarelo)}
+.tubo--vermelho{background:var(--gp-vermelho)}
+.tubo--verde{background:var(--gp-verde)}
+
+/* junção: o ponto onde um passo se prende ao tubo */
+.juncao{display:block;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--cor-fundo);border:.4375rem solid var(--gp-azul-escuro)}
+
+/* rede: só textura de fundo, nunca atrás de texto */
+.rede{background-color:var(--cor-superficie);background-image:url("assets/elementos/rede.svg");background-size:1rem 1rem}
+
+/* placa branca com a sombra A do logo (chapada, 5:6) */
+.placa{background:var(--gp-branco);color:var(--gp-azul-escuro);border-radius:var(--raio-placa);
+  box-shadow:var(--sombra-media-x) var(--sombra-media-y) 0 0 var(--sombra-cor,var(--cor-sombra))}
+.placa--grande{box-shadow:var(--sombra-grande-x) var(--sombra-grande-y) 0 0 var(--sombra-cor,var(--cor-sombra))}
+
+/* a cor da sombra muda com o fundo */
+.sobre-forte{--sombra-cor:var(--gp-sombra-no-azul-escuro);--cor-foco:var(--gp-amarelo);background:var(--cor-fundo-forte);color:var(--cor-texto-sobre-forte)}
+.sobre-forte .t-apoio,.sobre-forte .t-legenda{color:var(--cor-texto-apoio-sobre-forte)}
+.sobre-forte .rotulo{color:var(--cor-texto-apoio-sobre-forte)}
+.sobre-chamada{--sombra-cor:var(--gp-sombra-no-amarelo);--cor-foco:var(--gp-azul-escuro);background:var(--cor-fundo-chamada);color:var(--gp-azul-escuro)}
+.sobre-chamada .rotulo{color:var(--gp-azul-escuro)}
+.sobre-chamada .rotulo::before{background:var(--gp-vermelho)}
+.sobre-chamada .destaque::after{background:var(--gp-branco)}
+.sobre-superficie{background:var(--cor-superficie)}
+
+/* ---------- componentes ---------- */
+
+/* botão: um tubo curto. A face fica solta da sombra A; no ponteiro ela anda até a sombra. */
+.botao{position:relative;display:inline-block;margin:0 var(--sombra-pequena-x) var(--sombra-pequena-y) 0;border-radius:var(--raio-tubo);
+  text-decoration:none;font-size:var(--tipo-botao);line-height:var(--tipo-botao-linha);font-weight:var(--peso-forte);color:var(--cor-acao-texto)}
+.botao::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--botao-sombra,var(--cor-acao-sombra));
+  transform:translate(var(--sombra-pequena-x),var(--sombra-pequena-y))}
+.botao__face{position:relative;display:flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.75rem 1.75rem;border-radius:inherit;
+  background:var(--cor-acao);text-align:center;transition:transform var(--mov-rapido) var(--mov-curva)}
+.botao--escuro{color:var(--cor-acao-forte-texto);--botao-sombra:var(--sombra-cor,var(--cor-sombra))}
+.botao--escuro .botao__face{background:var(--cor-acao-forte)}
+.botao--claro{color:var(--gp-azul-escuro);--botao-sombra:var(--sombra-cor,var(--cor-sombra))}
+.botao--claro .botao__face{background:var(--gp-branco);box-shadow:inset 0 0 0 2px var(--gp-azul-escuro)}
+.botao--pequeno .botao__face{min-height:2.75rem;padding:.5rem 1.25rem}
+.botao:active .botao__face{transform:translate(var(--sombra-pequena-x),var(--sombra-pequena-y))}
+.botao:focus-visible{outline-offset:6px;border-radius:var(--raio-tubo)}
+
+/* link de ação: texto sublinhado, com área de toque de 44 px */
+.link{display:inline-flex;align-items:center;min-height:var(--toque-minimo);font-weight:var(--peso-forte);color:var(--cor-link);
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+.sobre-forte .link{color:var(--gp-branco);text-decoration-color:var(--gp-amarelo)}
+.sobre-chamada .link{color:var(--gp-azul-escuro)}
+
+/* foto e 3D: sem filtro e sem grão; canto arredondado e sombra A */
+.foto{position:relative}
+.foto img{width:100%;border-radius:var(--raio-foto);box-shadow:var(--sombra-media-x) var(--sombra-media-y) 0 0 var(--sombra-cor,var(--cor-sombra));background:var(--cor-superficie)}
+.foto--grande img{box-shadow:var(--sombra-grande-x) var(--sombra-grande-y) 0 0 var(--sombra-cor,var(--cor-sombra))}
+.foto figcaption{margin-top:calc(var(--sombra-media-y) + var(--espaco-3));font-size:var(--tipo-legenda);line-height:var(--tipo-legenda-linha);color:var(--cor-texto-apoio)}
+/* aviso obrigatório em todo render 3D */
+.aviso-ilustracao{position:absolute;left:var(--espaco-3);top:var(--espaco-3);padding:.375rem .875rem;border-radius:var(--raio-tubo);
+  background:var(--gp-branco);color:var(--gp-azul-escuro);font-size:var(--tipo-legenda);line-height:1.2}
+
+/* faixa de número: um número por página, com o que ele conta escrito por extenso */
+.faixa-numero{display:flex;flex-direction:column}
+.faixa-numero__antes,.faixa-numero__depois{font-size:var(--tipo-subtitulo);line-height:1.1;font-weight:var(--peso-forte);letter-spacing:var(--tipo-subtitulo-espaco)}
+.faixa-numero__numero{font-size:var(--tipo-numero);line-height:var(--tipo-numero-linha);letter-spacing:var(--tipo-numero-espaco);font-weight:var(--peso-forte);
+  text-shadow:var(--sombra-letra-x) var(--sombra-letra-y) 0 var(--sombra-cor,var(--cor-sombra))}
+
+/* estrutura */
+.contem{width:100%;max-width:calc(var(--largura-maxima) + 2 * var(--margem-lateral));margin-inline:auto;padding-inline:var(--margem-lateral)}
+.secao{padding-block:var(--secao)}
+
+/* ---------- ponteiro (mouse): só aqui existe hover ---------- */
+@media (hover:hover) and (pointer:fine){
+  .botao:hover .botao__face{transform:translate(calc(var(--sombra-pequena-x) / 2),calc(var(--sombra-pequena-y) / 2))}
+  .botao:active .botao__face{transform:translate(var(--sombra-pequena-x),var(--sombra-pequena-y))}
+  .link:hover{text-decoration-thickness:4px}
+}
+
+/* ---------- movimento reduzido: tudo parado, no lugar final ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important}
+}
+
+/* ================= rodada 2 (12/11/2026): peças novas ================= */
+
+/* linha do processo: a viga abre, o poste desce, cada etapa se prende numa junção com o número dela.
+   Só para sequência de verdade (a ordem importa). */
+.trilho{position:relative}
+.trilho__viga{display:block;height:var(--tubo);border-radius:var(--raio-tubo);background:var(--cor-tubo)}
+.trilho__corpo{position:relative;padding:var(--espaco-8) 0 0 3.75rem}
+.trilho__poste{position:absolute;left:.5rem;top:calc(-1 * var(--tubo));bottom:0;width:var(--tubo);border-radius:var(--raio-tubo);background:var(--cor-tubo);transform-origin:top center}
+.etapas{display:grid;gap:var(--espaco-7)}
+.etapa{position:relative;display:grid;gap:var(--espaco-2)}
+.etapa__marca{position:absolute;z-index:1;left:-3.75rem;top:-.25rem;display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;
+  border-radius:50%;background:var(--cor-fundo);border:.25rem solid var(--gp-azul-escuro);font-size:1rem;line-height:1;font-weight:var(--peso-forte);color:var(--gp-azul-escuro)}
+/* o poste termina na última junção: o resto fica coberto pela cor do fundo */
+.etapa:last-child::before{content:"";position:absolute;left:-3.75rem;top:1rem;bottom:0;width:2.5rem;background:var(--cor-fundo)}
+
+/* lista com tubo: cada item começa com um tubo curto (no lugar de ícone) */
+.lista-tubo{display:grid;gap:var(--espaco-3)}
+.lista-tubo li{position:relative;padding-left:1.75rem;max-width:var(--largura-texto)}
+.lista-tubo li::before{content:"";position:absolute;left:0;top:calc((1lh - .5rem) / 2);width:1rem;height:.5rem;border-radius:var(--raio-tubo);background:var(--cor-tubo)}
+
+/* sequência: fotos ou renders em pé (4:5), lado a lado; no celular a fila rola para o lado dentro dela mesma */
+.sequencia{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(15.5rem,1fr);gap:var(--espaco-5);overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;padding:0 var(--sombra-media-x) var(--espaco-3) 0;border-radius:var(--raio-foto)}
+.sequencia > *{scroll-snap-align:start;min-width:0}
+.sequencia figcaption b{display:block;color:var(--cor-texto);font-weight:var(--peso-forte)}
+
+/* opção: escolha única em forma de tubo (rádio de verdade por baixo, para teclado e leitor de tela) */
+.opcoes{border:0;margin:0;padding:0;min-width:0}
+.opcoes legend{padding:0;margin-bottom:var(--espaco-3);font-size:var(--tipo-subtitulo);line-height:var(--tipo-subtitulo-linha);letter-spacing:var(--tipo-subtitulo-espaco);font-weight:var(--peso-forte)}
+.opcoes__fila{display:flex;flex-wrap:wrap;gap:var(--espaco-3)}
+.opcao{position:relative;display:inline-flex}
+.opcao input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opcao span{display:flex;align-items:center;min-height:3rem;padding:.5rem 1.25rem;border-radius:var(--raio-tubo);background:var(--gp-branco);color:var(--gp-azul-escuro);
+  box-shadow:inset 0 0 0 2px var(--gp-azul-escuro);font-weight:var(--peso-forte);line-height:1.15}
+.opcao input:checked + span{background:var(--gp-azul-escuro);color:var(--gp-branco)}
+.opcao input:focus-visible + span{outline:3px solid var(--cor-foco);outline-offset:3px}
+
+/* montador: três escolhas e a mensagem pronta. Nada é guardado nem enviado: só monta o link do WhatsApp. */
+.montador{display:grid;gap:var(--espaco-6)}
+.montador__perguntas{display:grid;gap:var(--espaco-6)}
+.montador__previa{padding:var(--espaco-4) var(--espaco-5);border-radius:var(--raio-placa);background:var(--gp-branco);color:var(--gp-azul-escuro);max-width:var(--largura-texto);
+  box-shadow:var(--sombra-media-x) var(--sombra-media-y) 0 0 var(--sombra-cor,var(--cor-sombra))}
+.montador__previa b{display:block;margin-bottom:var(--espaco-1)}
+[hidden]{display:none !important}
